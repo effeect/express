@@ -5,6 +5,9 @@ const dotenv = require("dotenv");
 const rateLimiter = require("express-rate-limit");
 const cors = require("cors");
 const { errorHandler } = require("./middleware/errorHandler");
+
+app.set("trust proxy", true);
+
 dotenv.config();
 app.use(cors());
 
@@ -24,7 +27,7 @@ app.use(limiter);
 app.use(express.json());
 app.use("/api/conversion", require("./routes/conversion"));
 app.use(errorHandler);
-const port = process.env.PORT || 3000;
+const port = 3000;
 app.listen(port, () => {
   console.log(`Runningg API on ${port}`);
 });
